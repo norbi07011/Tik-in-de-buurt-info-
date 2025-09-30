@@ -1,0 +1,770 @@
+
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+// FIX: Corrected typo in package name from 'languagedector' to 'languagedetector'.
+import LanguageDetector from 'i18next-browser-languagedetector';
+
+const translations = {
+  en: {
+    translation: {
+      // General
+      home: "Home",
+      discover: "Discover",
+      businesses: "Businesses",
+      real_estate: "Real Estate",
+      jobs: "Professionals",
+      deals: "Deals",
+      wall: "Wall",
+      add_ad: "Add Ad",
+      login: "Login",
+      sponsored: "Sponsored",
+      tap_to_hide: "Tap to hide",
+      live: "Live",
+      settings: "Settings",
+      saved: "Saved",
+      close: "Close",
+      next: "Next",
+      previous: "Previous",
+      edit: "Edit",
+      cancel: "Cancel",
+      menu: "Menu",
+      my_business: "My Business",
+      remove_media: "Remove media",
+      generate_with_ai: "Generate with AI",
+      generating: "Generating...",
+      loading: "Loading...",
+      great: "Great!",
+      get_started: "Get Started Today",
+      listen: "Listen",
+      guide: "Guide",
+      
+      // --- NEW GUIDE PAGES ---
+      strategy: "Strategy",
+      analytics: "Analytics",
+      pricing: "Pricing",
+      support: "Support",
+      starter_plan: "Starter Plan",
+
+      // --- INFO SITE CONTENT ---
+      info_hero_title: "The Most Affordable Marketing for Your Business in the Netherlands",
+      info_hero_subtitle: "Reach thousands of local customers with modern video ads and an interactive profile. Join 'Tik in de buurt' and grow your business.",
+      info_what_is_it_title: "What is Tik in de buurt?",
+      info_what_is_it_desc: "Tik in de buurt is a revolutionary marketing platform designed specifically for local entrepreneurs. We give you the tools to connect with your community, increase your visibility, and drive sales in a modern and affordable way.",
+      info_features_title: "Discover Our Powerful Features",
+      info_features_subtitle: "Every tool is designed to help you achieve your marketing goals.",
+      info_discover_feature_title: "Dynamic Video Ads",
+      info_discover_feature_desc: "Grab attention with short, engaging videos in a vertical feed, just like on popular social media.",
+      info_businesses_feature_title: "Interactive Business Profiles",
+      info_businesses_feature_desc: "Create a comprehensive profile that acts as your digital business card, complete with a gallery, services, and reviews.",
+      info_deals_feature_title: "Exclusive Deals Page",
+      info_deals_feature_desc: "Promote special offers to attract new customers and boost sales.",
+      info_livestream_feature_title: "Live Sales Stream",
+      info_livestream_feature_desc: "Sell your products in real-time and communicate directly with your customers.",
+      info_wall_feature_title: "Your Own Wall",
+      info_wall_feature_desc: "Share quick updates, news, and photos directly with your followers on your profile page.",
+      info_jobs_feature_title: "Find a Professional",
+      info_jobs_feature_desc: "Are you a freelancer or professional? Create a professional profile and get found by local customers.",
+      info_real_estate_feature_title: "Real Estate Showcase",
+      info_real_estate_feature_desc: "A dedicated section for real estate agents to feature properties for sale or rent with full details.",
+      
+      // --- TUTORIAL PAGES ---
+
+      // Discover Tutorial
+      info_discover_tutorial_title: "Tutorial: Dynamic Video Ads",
+      info_discover_tutorial_intro: "Video is the most powerful tool in modern marketing. Our 'Discover' channel is designed to put your business in the spotlight. Learn how to create ads that grab attention and convert customers. This is the most direct and cost-effective way to stand out locally.",
+      info_discover_step1_title: "Step 1: Create an Engaging Video",
+      info_discover_step1_desc: "Showcase your products, services, or the atmosphere of your location. You don't have to be a professional! A smartphone and a good idea are all you need. Vertical videos (like on Instagram Reels or TikTok) perform best and attract the most attention.",
+      info_discover_step2_title: "Step 2: Add a Catchy Title and Description",
+      info_discover_step2_desc: "Use the 'Add Ad' wizard to upload your video. Write a clear title, a detailed description highlighting customer benefits, and add relevant tags (#) so users can find you more easily.",
+      info_discover_step3_title: "Step 3: Publish and Reach Customers",
+      info_discover_step3_desc: "After publishing, your ad will appear in the 'Discover' feed for users in your selected city. Customers can contact you instantly via WhatsApp, phone, or visit your Instagram profile—all with a single tap.",
+      info_discover_cta: "Create Your First Video Ad",
+
+      // Businesses Tutorial
+      info_businesses_tutorial_title: "Tutorial: Optimizing Your Business Profile",
+      info_businesses_tutorial_intro: "Your profile is more than just a listing; it's your digital storefront. A complete and professional profile builds trust and encourages customers to contact you. It is the foundation of your local online presence.",
+      info_businesses_step1_title: "Step 1: Complete All Information",
+      info_businesses_step1_desc: "Go to 'Settings' and fill in all fields: contact details, opening hours, services, and unique details like spoken languages or sustainability initiatives. The more information, the better.",
+      info_businesses_step2_title: "Step 2: Build a Visual Gallery",
+      info_businesses_step2_desc: "A picture is worth a thousand words. Upload high-quality photos of your products, your location, your team, or completed projects. This gives potential customers a concrete idea of what you offer.",
+      info_businesses_step3_title: "Step 3: Collect Reviews",
+      info_businesses_step3_desc: "Positive reviews are crucial. Encourage your satisfied customers to leave a review. You can also exchange reviews with other businesses on the platform to boost your credibility.",
+      info_businesses_cta: "Optimize Your Profile Now",
+      info_businesses_advanced_title: "Become a Local Star: Advanced Tips",
+      info_businesses_advanced_story_title: "Tip 1: Tell Your Story",
+      info_businesses_advanced_story_desc: "Use the description field not just to list services, but to tell your company's story. Why did you start? What is your passion? A personal story creates a connection and sets you apart from the competition.",
+      info_businesses_advanced_gallery_title: "Tip 2: Strategic Gallery",
+      info_businesses_advanced_gallery_desc: "Think about the order of your photos. Start with your most impressive work or a photo of your inviting storefront. Show 'before and after' photos if relevant. Let your gallery be a visual journey for the customer.",
+      info_businesses_advanced_reviews_title: "Tip 3: Actively Manage Reviews",
+      info_businesses_advanced_reviews_desc: "Respond to every review, both positive and negative. Thanking for a good review shows appreciation. A professional response to criticism shows you take customer service seriously and builds trust.",
+
+      // Deals Tutorial
+      info_deals_tutorial_title: "Tutorial: Create Irresistible Deals",
+      info_deals_tutorial_intro: "Deals are the perfect way to instantly grab attention, attract new customers, and boost sales. With our 'Deals' feature, you create a sense of urgency and give customers an extra reason to choose you. It's a quick and effective marketing strategy.",
+      info_deals_step1_title: "Step 1: Devise an Attractive Offer",
+      info_deals_step1_desc: "Think about what would entice your customers. It could be a percentage discount (e.g., 20% off everything), a '2-for-1' deal, or a free product with a purchase. A strong, clear offer works best.",
+      info_deals_step2_title: "Step 2: Publish Your Deal as an Ad",
+      info_deals_step2_desc: "Go to 'Add Ad' and create a standard ad. In the form, add the discount percentage. This will automatically feature your offer on the special 'Deals' page for maximum visibility.",
+      info_deals_step3_title: "Step 3: Promote and Generate Immediate Profit",
+      info_deals_step3_desc: "Your deal is now live! Customers in your city can see it and take action immediately. Also, share it on your Wall and external social media to reach even more people and give your sales a solid boost.",
+      info_deals_cta: "Launch a Deal Today",
+
+      // Live Stream Tutorial
+      info_livestream_tutorial_title: "Tutorial: Sell with Live Stream",
+      info_livestream_tutorial_intro: "Step into the future of local sales. With live streaming, you can demonstrate products in real-time, answer questions, and build a personal connection with your customers. It's like having your own sales channel, but much cheaper and more personal.",
+      info_livestream_step1_title: "Step 1: Prepare Your Broadcast",
+      info_livestream_step1_desc: "Good preparation is half the battle. Ensure good lighting, a stable internet connection, and have the products you want to show ready. Announce your stream in advance on your Wall to build an audience.",
+      info_livestream_step2_title: "Step 2: Go Live and Communicate",
+      info_livestream_step2_desc: "Click the 'Start Streaming' button and you're live! Greet your viewers, show your products, and answer questions from the chat. Be authentic and show your brand's personality. This builds trust and loyalty.",
+      info_livestream_step3_title: "Step 3: Pin Products and Sell Directly",
+      info_livestream_step3_desc: "During the stream, you can 'pin' specific products. This displays the product prominently, making it easy for viewers to recognize and express interest immediately. It's the most interactive way to sell.",
+      info_livestream_cta: "Plan Your First Live Stream",
+      
+      // Wall Tutorial
+      info_wall_tutorial_title: "Tutorial: Your Digital Wall",
+      info_wall_tutorial_intro: "Your 'Wall' is your own mini-blog, a direct line of communication with your followers. Use it to quickly share news, updates, and behind-the-scenes content. It's the perfect tool to keep your community engaged, completely free of charge.",
+      info_wall_step1_title: "Step 1: Share Quick Text Updates",
+      info_wall_step1_desc: "New product? Changed opening hours? Share it instantly. A short, informative post keeps your customers in the loop and makes them come back to your profile for the latest news.",
+      info_wall_step2_title: "Step 2: Enrich Content with Photos",
+      info_wall_step2_desc: "A photo is worth a thousand words. Upload a picture of a new dish, a satisfied customer (with their permission), or your team in action. Visual content significantly increases engagement.",
+      info_wall_step3_title: "Step 3: Announce Important Events",
+      info_wall_step3_desc: "Use your Wall strategically. Announce an upcoming deal, a live stream, or a special event. This builds anticipation and ensures your followers don't miss anything, leading to more interaction and sales.",
+      info_wall_cta: "Publish Your First Post",
+
+      // Jobs (Vakmensen) Tutorial
+      info_jobs_tutorial_title: "Tutorial: Profile for Professionals",
+      info_jobs_tutorial_intro: "Are you a freelancer or professional? The 'Professionals' section is your digital portfolio to get found by local customers looking for your expertise. This is the most targeted and affordable way to advertise your services locally and expand your client base.",
+      info_jobs_step1_title: "Step 1: Create a Professional Profile",
+      info_jobs_step1_desc: "Your profile is your business card. Fill in your specialization, the services you offer, and your contact details. A clear profile picture and a short, powerful introduction make all the difference.",
+      info_jobs_step2_title: "Step 2: Showcase Your Skills in a Portfolio and CV",
+      info_jobs_step2_desc: "Show what you can do. Upload photos of your best projects to your portfolio. Use the built-in CV builder to detail your experience, skills, and certifications. This immediately builds trust with potential clients.",
+      info_jobs_step3_title: "Step 3: Get Found and Collect Reviews",
+      info_jobs_step3_desc: "Your profile is now visible to everyone in your city looking for a professional. After every successful job, ask for a review. Good reviews are the best advertisement and will strengthen your position in the search results.",
+      info_jobs_cta: "Create Your Professional Profile",
+
+      // Real Estate Tutorial
+      info_real_estate_tutorial_title: "Tutorial: Advertise Your Real Estate",
+      info_real_estate_tutorial_intro: "Specially for real estate agents and property owners. Our 'Real Estate' section offers a professional showcase to present homes for sale or rent to a local audience. Benefit from a targeted platform at a fraction of the cost of traditional portals.",
+      info_real_estate_step1_title: "Step 1: Choose the 'Real Estate' Ad Type",
+      info_real_estate_step1_desc: "Start via 'Add Ad' and select the 'Real Estate' option. This will open a specialized form designed to enter all relevant property details, from sale to rent.",
+      info_real_estate_step2_title: "Step 2: Enter Detailed Information",
+      info_real_estate_step2_desc: "Fill in all key information: price, area (m²), number of bedrooms and bathrooms, energy label, and a full, convincing description. The more complete the information, the higher the quality of inquiries.",
+      info_real_estate_step3_title: "Step 3: Upload Professional Photos",
+      info_real_estate_step3_desc: "High-quality photos are crucial in the real estate market. Upload bright, attractive photographs of every room and the exterior of the building to convince potential buyers or tenants and generate more viewings.",
+      info_real_estate_cta: "List Your First Property",
+      
+      // Module 1: Strategy
+      strategy_title: "Winner's Strategy",
+      strategy_intro: "Learn why Tik in de buurt is not just an app, but your strategic partner for local growth. Understand the fundamentals of modern marketing and how our platform gives you the tools to win.",
+      strategy_why_local_title: "The Power of Local",
+      strategy_why_local_desc: "In a world of global brands, customers seek authenticity and connection in their own neighborhood. Local marketing is not a trend; it's a return to the roots. By focusing on your city, you build a loyal customer base that will support and promote your business. Your neighbors are your best customers.",
+      strategy_why_video_title: "Why Video Dominates",
+      strategy_why_video_desc: "Video is the language of the internet. It's engaging, easy to consume, and extremely effective at conveying emotion and information. A short video can say more than a thousand photos. It captures and holds attention, leading to higher conversion and brand recognition.",
+      strategy_our_solution_title: "Our Solution: Local + Video",
+      strategy_our_solution_desc: "Tik in de buurt combines the best of both worlds. We give you a platform to share engaging videos targeted specifically at people in your city. It's the most direct, affordable, and effective way to stand out and leave a lasting impression.",
+
+      // Module 3: Analytics
+      analytics_title: "Measure and Grow",
+      analytics_intro: "Marketing without data is like driving with your eyes closed. Our 'Analytics' dashboard gives you the insight you need to refine your strategy and maximize your success. Discover what works, and make data-driven decisions.",
+      analytics_dashboard_title: "Your Personal Dashboard",
+      analytics_dashboard_desc: "Every business on our platform gets access to a simple yet powerful analytics dashboard. We visualize your performance in clear charts, so you can see your growth at a glance. No complex spreadsheets, just clear insights.",
+      analytics_metrics_title: "Key Metrics",
+      analytics_metrics_desc: "We track the most important metrics for you: Profile Views (how many people view your profile), Ad Clicks (what engagement your ads generate), and New Likes (your growing fan base). These numbers tell you exactly how effective your marketing is.",
+      analytics_optimize_title: "Optimize for Success",
+      analytics_optimize_desc: "Use data to learn. See a spike after posting a specific video? Create more of them! Does a specific deal work well? Repeat the strategy! Your dashboard is your roadmap to continuous improvement and higher profitability.",
+
+      // Module 5: Pricing
+      pricing_title: "Transparent and Affordable Plans",
+      pricing_intro: "We believe that effective marketing should be accessible to every local business, regardless of budget. Choose the plan that best fits your ambitions and start growing today.",
+      plan_monthly_title: "Monthly",
+      plan_yearly_title: "Yearly",
+      plan_two_year_title: "Two-Year",
+      month: "month",
+      year: "year",
+      "2_years": "2 years",
+      plan_yearly_promo_subtitle: "Save 25%!",
+      feature_unlimited_ads: "Unlimited ads",
+      feature_video_support: "Video ad support",
+      feature_top_placement: "Higher placement in results",
+      feature_verified_badge: "Verified 'Pro' badge",
+      feature_premium_support: "Premium customer support",
+      most_popular: "Most Popular",
+      subscribe: "Subscribe",
+
+      // Module 9: Support (FAQ)
+      faq_title: "Frequently Asked Questions (FAQ)",
+      faq_intro: "Find answers to the most common questions here. If you can't find the answer, please contact us using the form.",
+      faq_category_account_billing: "Account & Billing",
+      faq_account_q1: "How do I change my password?",
+      faq_account_a1: "You can change your password in the 'Settings' section of your account page.",
+
+      // Module 10: Starter Plan
+      starter_plan_title: "Your Plan for the First 30 Days",
+      starter_plan_intro: "Congratulations on your new profile! Follow this simple, step-by-step plan to get off to a great start and make the most of our platform. Check off the tasks and watch your local visibility grow!",
+      starter_plan_week1_title: "Week 1: Building the Foundation",
+      starter_plan_week1_task1: "Completely fill out your business profile (contact, opening hours).",
+      starter_plan_week1_task2: "Upload a professional logo and an attractive cover photo.",
+      starter_plan_week1_task3: "Add at least 5 high-quality photos to your gallery.",
+      starter_plan_week1_task4: "Publish your first post on your Wall to introduce yourself.",
+      starter_plan_week2_title: "Week 2: First Campaign",
+      starter_plan_week2_task1: "Create and publish your first video ad.",
+      starter_plan_week2_task2: "Create a 'Welcome Deal' to attract new customers.",
+      starter_plan_week2_task3: "Ask 2-3 satisfied customers to leave a review.",
+      starter_plan_week3_title: "Week 3: Engagement",
+      starter_plan_week3_task1: "Publish 2-3 new updates on your Wall (e.g., behind the scenes).",
+      starter_plan_week3_task2: "Respond to all new reviews and comments.",
+      starter_plan_week3_task3: "Experiment with a different video ad (e.g., a product demonstration).",
+      starter_plan_week4_title: "Week 4: Analysis and Growth",
+      starter_plan_week4_task1: "Check your 'Analytics' dashboard. Which ad performed best?",
+      starter_plan_week4_task2: "Plan your first live stream for the upcoming week.",
+      starter_plan_week4_task3: "Exchange a review with another local business on the platform.",
+      starter_plan_cta: "I'm ready to grow!",
+
+      // END INFO SITE CONTENT ---
+
+      // Header
+      local_ads_in_your_city: "Local ads in your city",
+      logout: "Logout",
+
+      // Home Page
+      home_hero_title: "Welcome to Tik in de buurt",
+      home_hero_subtitle: "Your guide to the best local businesses and deals in your city.",
+      home_cta_discover: "Discover Ads",
+      home_cta_businesses: "Find Businesses",
+
+      // Discover Page (Video Feed)
+      select_city: "Select City",
+      all_cities: "All Cities",
+      whatsapp: "WhatsApp",
+      call: "Call",
+      instagram: "Instagram",
+      discover_filters_title: "Filters",
+      comments: "Comments",
+      add_a_comment: "Add a comment...",
+      post: "Post",
+      no_comments_yet: "No comments yet.",
+      share: "Share",
+      media_type: "Media Type",
+      all: "All",
+      video_only: "Video Only",
+    }
+  },
+  nl: {
+    translation: {
+      // General
+      home: "Home",
+      discover: "Ontdekken",
+      businesses: "Bedrijven",
+      real_estate: "Vastgoed",
+      jobs: "Vakmensen",
+      deals: "Deals",
+      wall: "Prikbord",
+      add_ad: "Advertentie Toevoegen",
+      login: "Inloggen",
+      sponsored: "Gesponsord",
+      tap_to_hide: "Tik om te verbergen",
+      live: "Live",
+      settings: "Instellingen",
+      saved: "Opgeslagen",
+      close: "Sluiten",
+      next: "Volgende",
+      previous: "Vorige",
+      edit: "Bewerken",
+      cancel: "Annuleren",
+      menu: "Menu",
+      my_business: "Mijn Bedrijf",
+      remove_media: "Verwijder media",
+      generate_with_ai: "Genereer met AI",
+      generating: "Genereren...",
+      loading: "Laden...",
+      great: "Geweldig!",
+      get_started: "Begin Vandaag Nog",
+      listen: "Luister",
+      guide: "Gids",
+      
+      // --- NEW GUIDE PAGES ---
+      strategy: "Strategie",
+      analytics: "Analyse",
+      pricing: "Prijzen",
+      support: "Ondersteuning",
+      starter_plan: "Startplan",
+
+      // --- INFO SITE CONTENT ---
+      info_hero_title: "De Meest Betaalbare Marketing voor Uw Bedrijf in Nederland",
+      info_hero_subtitle: "Bereik duizenden lokale klanten met moderne videoadvertenties en een interactief profiel. Sluit u aan bij 'Tik in de buurt' en laat uw bedrijf groeien.",
+      info_what_is_it_title: "Wat is Tik in de buurt?",
+      info_what_is_it_desc: "Tik in de buurt is een revolutionair marketingplatform speciaal ontworpen voor lokale ondernemers. We bieden u de tools om op een moderne en betaalbare manier in contact te komen met uw gemeenschap, uw zichtbaarheid te vergroten en de verkoop te stimuleren.",
+      info_features_title: "Ontdek Onze Krachtige Functies",
+      info_features_subtitle: "Elke tool is ontworpen om u te helpen uw marketingdoelen te bereiken.",
+      info_discover_feature_title: "Dynamische Videoadvertenties",
+      info_discover_feature_desc: "Trek de aandacht met korte, boeiende video's in een verticale feed, net als op populaire sociale media.",
+      info_businesses_feature_title: "Interactieve Bedrijfsprofielen",
+      info_businesses_feature_desc: "Creëer een uitgebreid profiel dat fungeert als uw digitale visitekaartje, compleet met galerij, diensten en recensies.",
+      info_deals_feature_title: "Exclusieve Deals Pagina",
+      info_deals_feature_desc: "Promoot speciale aanbiedingen om nieuwe klanten aan te trekken en de verkoop te stimuleren.",
+      info_livestream_feature_title: "Live Verkoop Stream",
+      info_livestream_feature_desc: "Verkoop uw producten in real-time en communiceer rechtstreeks met uw klanten.",
+      info_wall_feature_title: "Uw Eigen Prikbord",
+      info_wall_feature_desc: "Deel snelle updates, nieuws en foto's rechtstreeks met uw volgers op uw profielpagina.",
+      info_jobs_feature_title: "Vakman Gevonden",
+      info_jobs_feature_desc: "Bent u een zzp'er of vakman? Maak een professioneel profiel aan en word gevonden door lokale klanten.",
+      info_real_estate_feature_title: "Vastgoed Vitrine",
+      info_real_estate_feature_desc: "Een speciale sectie voor makelaars om woningen te koop of te huur aan te bieden met gedetailleerde informatie.",
+      
+      // --- TUTORIAL PAGES ---
+      
+      // Discover Tutorial
+      info_discover_tutorial_title: "Handleiding: Dynamische Videoadvertenties",
+      info_discover_tutorial_intro: "Video is de krachtigste tool in moderne marketing. Ons 'Ontdekken'-kanaal is ontworpen om uw bedrijf in de schijnwerpers te zetten. Leer hoe u advertenties maakt die de aandacht trekken en klanten converteren. Dit is de meest directe en kosteneffectieve manier om lokaal op te vallen.",
+      info_discover_step1_title: "Stap 1: Maak een Boeiende Video",
+      info_discover_step1_desc: "Toon uw producten, diensten of de sfeer van uw locatie. U hoeft geen professional te zijn! Een smartphone en een goed idee zijn voldoende. Verticale video's (zoals op Instagram Reels of TikTok) presteren het best en trekken de meeste aandacht.",
+      info_discover_step2_title: "Stap 2: Voeg een Pakkende Titel en Beschrijving toe",
+      info_discover_step2_desc: "Gebruik de 'Advertentie Toevoegen'-wizard om uw video te uploaden. Schrijf een duidelijke titel, een gedetailleerde beschrijving die de voordelen voor de klant benadrukt, en voeg relevante tags toe (#) zodat gebruikers u gemakkelijker kunnen vinden.",
+      info_discover_step3_title: "Stap 3: Publiceer en Bereik Klanten",
+      info_discover_step3_desc: "Na publicatie verschijnt uw advertentie in de 'Ontdekken'-feed voor gebruikers in uw geselecteerde stad. Klanten kunnen direct contact met u opnemen via WhatsApp, bellen of uw Instagram-profiel bezoeken, allemaal met één tik.",
+      info_discover_cta: "Maak Uw Eerste Videoadvertentie",
+
+      // Businesses Tutorial
+      info_businesses_tutorial_title: "Handleiding: Uw Bedrijfsprofiel Optimaliseren",
+      info_businesses_tutorial_intro: "Uw profiel is meer dan alleen een vermelding; het is uw digitale etalage. Een compleet en professioneel profiel bouwt vertrouwen op en moedigt klanten aan om contact met u op te nemen. Het is de fundering van uw lokale online aanwezigheid.",
+      info_businesses_step1_title: "Stap 1: Volledige Bedrijfsinformatie",
+      info_businesses_step1_desc: "Ga naar 'Instellingen' en vul alle velden in: contactgegevens, openingstijden, diensten, en unieke details zoals gesproken talen of duurzaamheidsinitiatieven. Hoe meer informatie, hoe beter.",
+      info_businesses_step2_title: "Stap 2: Bouw een Visuele Galerij",
+      info_businesses_step2_desc: "Een beeld zegt meer dan duizend woorden. Upload hoogwaardige foto's van uw producten, uw locatie, uw team of voltooide projecten. Dit geeft potentiële klanten een concreet beeld van wat u aanbiedt.",
+      info_businesses_step3_title: "Stap 3: Verzamel Recensies",
+      info_businesses_step3_desc: "Positieve recensies zijn cruciaal. Moedig uw tevreden klanten aan om een recensie achter te laten. U kunt ook recensies uitwisselen met andere bedrijven op het platform om uw geloofwaardigheid te versterken.",
+      info_businesses_cta: "Optimaliseer Nu Uw Profiel",
+      info_businesses_advanced_title: "Word een Lokale Ster: Geavanceerde Tips",
+      info_businesses_advanced_story_title: "Tip 1: Vertel Uw Verhaal",
+      info_businesses_advanced_story_desc: "Gebruik het beschrijvingsveld niet alleen voor een lijst van diensten, maar om het verhaal van uw bedrijf te vertellen. Waarom bent u begonnen? Wat is uw passie? Een persoonlijk verhaal creëert een band en onderscheidt u van de concurrentie.",
+      info_businesses_advanced_gallery_title: "Tip 2: Strategische Galerij",
+      info_businesses_advanced_gallery_desc: "Denk na over de volgorde van uw foto's. Begin met uw meest indrukwekkende werk of een foto van uw uitnodigende winkel. Toon 'voor en na'-foto's als dat relevant is. Laat uw galerij een visuele reis zijn voor de klant.",
+      info_businesses_advanced_reviews_title: "Tip 3: Actief Recensies Beheren",
+      info_businesses_advanced_reviews_desc: "Reageer op elke recensie, zowel positief als negatief. Een bedankje voor een goede recensie toont waardering. Een professionele reactie op kritiek toont dat u klantenservice serieus neemt en bouwt vertrouwen op.",
+
+      // Deals Tutorial
+      info_deals_tutorial_title: "Handleiding: Creëer Onweerstaanbare Deals",
+      info_deals_tutorial_intro: "Deals zijn de perfecte manier om direct de aandacht te trekken, nieuwe klanten te werven en de verkoop te stimuleren. Met onze 'Deals'-functie creëert u een gevoel van urgentie en geeft u klanten een extra reden om voor u te kiezen. Het is een snelle en effectieve marketingstrategie.",
+      info_deals_step1_title: "Stap 1: Bedenk een Aantrekkelijke Aanbieding",
+      info_deals_step1_desc: "Denk na over wat uw klanten zou verleiden. Dit kan een percentage korting zijn (bijv. 20% korting op alles), een '2-voor-1'-actie, of een gratis product bij een aankoop. Een sterke, duidelijke aanbieding werkt het best.",
+      info_deals_step2_title: "Stap 2: Publiceer uw Deal als Advertentie",
+      info_deals_step2_desc: "Ga naar 'Advertentie Toevoegen' en maak een normale advertentie. Voeg in het formulier het kortingspercentage toe. Dit zorgt ervoor dat uw aanbieding automatisch op de speciale 'Deals'-pagina wordt getoond, voor maximale zichtbaarheid.",
+      info_deals_step3_title: "Stap 3: Promoot en Genereer Direct Omzet",
+      info_deals_step3_desc: "Uw deal is nu live! Klanten in uw stad kunnen de aanbieding zien en direct actie ondernemen. Deel uw deal ook op uw Prikbord en externe sociale media om nog meer mensen te bereiken en de verkoop een boost te geven.",
+      info_deals_cta: "Lanceer Vandaag Nog een Deal",
+
+      // Live Stream Tutorial
+      info_livestream_tutorial_title: "Handleiding: Verkoop met Live Stream",
+      info_livestream_tutorial_intro: "Betreed de toekomst van lokale verkoop. Met live streaming kunt u producten in real-time demonstreren, direct vragen beantwoorden en een persoonlijke band met uw klanten opbouwen. Het is alsof u een eigen verkoopkanaal heeft, maar dan veel goedkoper en persoonlijker.",
+      info_livestream_step1_title: "Stap 1: Bereid uw Uitzending Voor",
+      info_livestream_step1_desc: "Een goede voorbereiding is het halve werk. Zorg voor goede verlichting, een stabiele internetverbinding en leg de producten die u wilt tonen klaar. Kondig uw stream van tevoren aan op uw Prikbord om een publiek op te bouwen.",
+      info_livestream_step2_title: "Stap 2: Ga Live en Communiceer",
+      info_livestream_step2_desc: "Klik op de 'Start Streaming'-knop en u bent live! Begroet uw kijkers, toon uw producten en beantwoord vragen uit de chat. Wees authentiek en laat de persoonlijkheid van uw merk zien. Dit bouwt vertrouwen en loyaliteit op.",
+      info_livestream_step3_title: "Stap 3: Pin Producten en Verkoop Direct",
+      info_livestream_step3_desc: "Tijdens de stream kunt u specifieke producten 'pinnen'. Dit toont het product prominent in beeld, waardoor kijkers het gemakkelijk kunnen herkennen en direct interesse kunnen tonen. Het is de meest interactieve manier van verkopen.",
+      info_livestream_cta: "Plan uw Eerste Live Stream",
+
+      // Wall Tutorial
+      info_wall_tutorial_title: "Handleiding: Uw Digitale Prikbord",
+      info_wall_tutorial_intro: "Uw 'Prikbord' (Wall) is uw eigen mini-blog, een directe communicatielijn met uw volgers. Gebruik het om snel nieuws, updates en een kijkje achter de schermen te delen. Het is de perfecte tool om uw gemeenschap betrokken te houden, volledig gratis.",
+      info_wall_step1_title: "Stap 1: Deel Snelle Tekstupdates",
+      info_wall_step1_desc: "Heeft u een nieuw product? Veranderde openingstijden? Deel het direct. Een korte, informatieve post houdt uw klanten op de hoogte en zorgt ervoor dat ze terugkomen naar uw profiel voor het laatste nieuws.",
+      info_wall_step2_title: "Stap 2: Verrijk met Foto's",
+      info_wall_step2_desc: "Een foto zegt meer dan duizend woorden. Upload een foto van een nieuw gerecht, een tevreden klant (met toestemming), of uw team in actie. Visuele content verhoogt de betrokkenheid aanzienlijk.",
+      info_wall_step3_title: "Stap 3: Kondig Belangrijke Gebeurtenissen Aan",
+      info_wall_step3_desc: "Gebruik uw Prikbord strategisch. Kondig een aankomende deal, een live stream of een speciale gebeurtenis aan. Dit creëert anticipatie en zorgt ervoor dat uw volgers niets missen, wat leidt tot meer interactie en verkoop.",
+      info_wall_cta: "Plaats uw Eerste Update",
+
+      // Jobs (Vakmensen) Tutorial
+      info_jobs_tutorial_title: "Handleiding: Profiel voor Vakmensen",
+      info_jobs_tutorial_intro: "Bent u een zzp'er of vakman? De 'Vakmensen'-sectie is uw digitale portfolio om gevonden te worden door lokale klanten die op zoek zijn naar uw expertise. Dit is de meest gerichte en betaalbare manier om uw diensten lokaal te adverteren en uw klantenkring uit te breiden.",
+      info_jobs_step1_title: "Stap 1: Creëer een Professioneel Profiel",
+      info_jobs_step1_desc: "Uw profiel is uw visitekaartje. Vul uw specialisatie, de diensten die u aanbiedt, en uw contactgegevens in. Een duidelijke profielfoto en een korte, krachtige introductie maken het verschil.",
+      info_jobs_step2_title: "Stap 2: Toon uw Werk met een Portfolio en CV",
+      info_jobs_step2_desc: "Laat zien wat u kunt. Upload foto's van uw beste projecten naar uw portfolio. Gebruik de ingebouwde CV-bouwer om uw ervaring, vaardigheden en certificeringen te detailleren. Dit bouwt direct vertrouwen op bij potentiële klanten.",
+      info_jobs_step3_title: "Stap 3: Word Gevonden en Verzamel Recensies",
+      info_jobs_step3_desc: "Uw profiel is nu zichtbaar voor iedereen in uw stad die op zoek is naar een vakman. Vraag na elke succesvolle klus om een recensie. Goede recensies zijn de beste reclame en zullen uw positie in de zoekresultaten versterken.",
+      info_jobs_cta: "Maak uw Vakmanprofiel Aan",
+
+      // Real Estate Tutorial
+      info_real_estate_tutorial_title: "Handleiding: Adverteer uw Vastgoed",
+      info_real_estate_tutorial_intro: "Speciaal voor makelaars en vastgoedeigenaren. Onze 'Vastgoed'-sectie biedt een professionele etalage om woningen te koop of te huur aan te bieden aan een lokaal publiek. Profiteer van een gericht platform voor een fractie van de kosten van traditionele vastgoedsites.",
+      info_real_estate_step1_title: "Stap 1: Kies het 'Vastgoed' Advertentietype",
+      info_real_estate_step1_desc: "Start via 'Advertentie Toevoegen' en selecteer de optie 'Vastgoed'. Dit opent een gespecialiseerd formulier dat is ontworpen om alle relevante details van een woning te kunnen invoeren, van verkoop tot verhuur.",
+      info_real_estate_step2_title: "Stap 2: Voer Gedetailleerde Kenmerken In",
+      info_real_estate_step2_desc: "Vul alle belangrijke details in: prijs, oppervlakte (m²), aantal slaapkamers en badkamers, energielabel en een volledige, overtuigende beschrijving. Hoe completer de informatie, hoe hoger de kwaliteit van de leads.",
+      info_real_estate_step3_title: "Stap 3: Upload Professionele Foto's",
+      info_real_estate_step3_desc: "Hoogwaardige foto's zijn essentieel in de vastgoedmarkt. Upload heldere, aantrekkelijke foto's van elke ruimte en de buitenkant van de woning om potentiële kopers of huurders te overtuigen en meer bezichtigingen te genereren.",
+      info_real_estate_cta: "Plaats uw Eerste Woning",
+      
+      // Module 1: Strategy
+      strategy_title: "Strategie van de Winnaar",
+      strategy_intro: "Leer waarom Tik in de buurt niet zomaar een app is, maar uw strategische partner voor lokale groei. Begrijp de fundamenten van moderne marketing en hoe ons platform u de tools geeft om te winnen.",
+      strategy_why_local_title: "De Kracht van Lokaal",
+      strategy_why_local_desc: "In een wereld vol wereldwijde merken, zoeken klanten authenticiteit en verbinding in hun eigen buurt. Lokale marketing is geen trend, het is een terugkeer naar de basis. Door u te richten op uw stad, bouwt u een loyale klantenkring op die uw bedrijf zal steunen en promoten. Uw buren zijn uw beste klanten.",
+      strategy_why_video_title: "Waarom Video Domineert",
+      strategy_why_video_desc: "Video is de taal van het internet. Het is boeiend, gemakkelijk te consumeren en uiterst effectief in het overbrengen van emotie en informatie. Een korte video kan meer vertellen dan duizend foto's. Het trekt de aandacht en houdt deze vast, wat leidt tot hogere conversie en merkherkenning.",
+      strategy_our_solution_title: "Onze Oplossing: Lokaal + Video",
+      strategy_our_solution_desc: "Tik in de buurt combineert het beste van twee werelden. We geven u een platform om boeiende video's te delen, specifiek gericht op de mensen in uw stad. Het is de meest directe, betaalbare en effectieve manier om op te vallen en een blijvende indruk achter te laten.",
+
+      // Module 3: Analytics
+      analytics_title: "Meet en Groei",
+      analytics_intro: "Marketing zonder data is als rijden met een blinddoek. Ons 'Analyse'-dashboard geeft u het inzicht dat u nodig heeft om uw strategie te verfijnen en uw succes te maximaliseren. Ontdek wat werkt en neem datagestuurde beslissingen.",
+      analytics_dashboard_title: "Uw Persoonlijke Dashboard",
+      analytics_dashboard_desc: "Elk bedrijf op ons platform krijgt toegang tot een eenvoudig maar krachtig analyse-dashboard. Hier visualiseren we uw prestaties in duidelijke grafieken, zodat u in één oogopslag uw groei kunt zien. Geen ingewikkelde spreadsheets, alleen duidelijke inzichten.",
+      analytics_metrics_title: "Belangrijke Statistieken",
+      analytics_metrics_desc: "We volgen de belangrijkste statistieken voor u: Profielweergaven (hoeveel mensen uw profiel bekijken), Advertentieklikken (hoeveel interactie uw advertenties genereren) en Nieuwe 'Vind-ik-leuks' (uw groeiende schare fans). Deze cijfers vertellen u precies hoe effectief uw marketing is.",
+      analytics_optimize_title: "Optimaliseer voor Succes",
+      analytics_optimize_desc: "Gebruik de data om te leren. Ziet u een piek na het plaatsen van een bepaalde video? Maak er meer van! Werkt een specifieke deal goed? Herhaal de strategie! Uw dashboard is uw routekaart naar continue verbetering en hogere winstgevendheid.",
+
+      // Module 5: Pricing
+      pricing_title: "Transparante en Betaalbare Plannen",
+      pricing_intro: "Wij geloven dat effectieve marketing voor elk lokaal bedrijf toegankelijk moet zijn, ongeacht het budget. Kies het plan dat het beste bij uw ambities past en begin vandaag nog met groeien.",
+      plan_monthly_title: "Maandelijks",
+      plan_yearly_title: "Jaarlijks",
+      plan_two_year_title: "Twee Jaar",
+      month: "maand",
+      year: "jaar",
+      "2_years": "2 jaar",
+      plan_yearly_promo_subtitle: "Bespaar 25%!",
+      feature_unlimited_ads: "Onbeperkt advertenties plaatsen",
+      feature_video_support: "Ondersteuning voor videoadvertenties",
+      feature_top_placement: "Hogere plaatsing in zoekresultaten",
+      feature_verified_badge: "Geverifieerde 'Pro' badge",
+      feature_premium_support: "Premium klantenondersteuning",
+      most_popular: "Meest Populair",
+      subscribe: "Abonneren",
+
+      // Module 9: Support (FAQ)
+      faq_title: "Veelgestelde Vragen (FAQ)",
+      faq_intro: "Vind hier antwoorden op de meest voorkomende vragen. Als u het antwoord niet kunt vinden, neem dan contact met ons op via het formulier.",
+      faq_category_account_billing: "Account & Facturering",
+      faq_account_q1: "Hoe wijzig ik mijn wachtwoord?",
+      faq_account_a1: "U kunt uw wachtwoord wijzigen in de 'Instellingen' pagina onder uw account.",
+      // ... more FAQs ...
+
+      // Module 10: Starter Plan
+      starter_plan_title: "Uw Plan voor de Eerste 30 Dagen",
+      starter_plan_intro: "Gefeliciteerd met uw nieuwe profiel! Volg dit eenvoudige, stapsgewijze plan om een vliegende start te maken en het maximale uit ons platform te halen. Vink de taken af en zie uw lokale zichtbaarheid groeien!",
+      starter_plan_week1_title: "Week 1: De Fundering Leggen",
+      starter_plan_week1_task1: "Vul uw bedrijfsprofiel volledig in (contact, openingstijden).",
+      starter_plan_week1_task2: "Upload een professioneel logo en een aantrekkelijke omslagfoto.",
+      starter_plan_week1_task3: "Voeg minimaal 5 hoogwaardige foto's toe aan uw galerij.",
+      starter_plan_week1_task4: "Plaats uw eerste update op uw Prikbord om uzelf voor te stellen.",
+      starter_plan_week2_title: "Week 2: Eerste Campagne",
+      starter_plan_week2_task1: "Maak en publiceer uw eerste videoadvertentie.",
+      starter_plan_week2_task2: "Creëer een 'Welkomstdeal' om nieuwe klanten aan te trekken.",
+      starter_plan_week2_task3: "Vraag 2-3 tevreden klanten om een recensie achter te laten.",
+      starter_plan_week3_title: "Week 3: Engagement",
+      starter_plan_week3_task1: "Plaats 2-3 nieuwe updates op uw Prikbord (bv. achter de schermen).",
+      starter_plan_week3_task2: "Reageer op alle nieuwe recensies en opmerkingen.",
+      starter_plan_week3_task3: "Experimenteer met een andere videoadvertentie (bv. een productdemonstratie).",
+      starter_plan_week4_title: "Week 4: Analyse en Groei",
+      starter_plan_week4_task1: "Bekijk uw 'Analyse'-dashboard. Welke advertentie presteerde het best?",
+      starter_plan_week4_task2: "Plan uw eerste Live Stream voor de komende week.",
+      starter_plan_week4_task3: "Wissel een recensie uit met een ander lokaal bedrijf op het platform.",
+      starter_plan_cta: "Ik ben klaar om te groeien!",
+
+      // END INFO SITE CONTENT ---
+
+      // Header
+      local_ads_in_your_city: "Lokale advertenties in jouw stad",
+      logout: "Uitloggen",
+
+      // Home Page
+      home_hero_title: "Welkom bij Tik in de buurt",
+      home_hero_subtitle: "Jouw gids voor de beste lokale bedrijven en aanbiedingen in jouw stad.",
+      home_cta_discover: "Ontdek Advertenties",
+      home_cta_businesses: "Vind Bedrijven",
+
+      // Discover Page (Video Feed)
+      select_city: "Selecteer Stad",
+      all_cities: "Alle Steden",
+      whatsapp: "WhatsApp",
+      call: "Bellen",
+      instagram: "Instagram",
+      discover_filters_title: "Filters",
+      comments: "Reacties",
+      add_a_comment: "Voeg een reactie toe...",
+      post: "Plaats",
+      no_comments_yet: "Nog geen reacties.",
+      share: "Delen",
+      media_type: "Media Type",
+      all: "Alle",
+      video_only: "Alleen Video",
+    }
+  },
+  pl: {
+    translation: {
+      // General
+      home: "Start",
+      discover: "Odkrywaj",
+      businesses: "Firmy",
+      real_estate: "Nieruchomości",
+      jobs: "Fachowcy",
+      deals: "Okazje",
+      wall: "Tablica",
+      add_ad: "Dodaj Ogłoszenie",
+      login: "Zaloguj się",
+      sponsored: "Sponsorowane",
+      tap_to_hide: "Dotknij, aby ukryć",
+      live: "Na Żywo",
+      settings: "Ustawienia",
+      saved: "Zapisane",
+      close: "Zamknij",
+      next: "Dalej",
+      previous: "Wstecz",
+      edit: "Edytuj",
+      cancel: "Anuluj",
+      menu: "Menu",
+      my_business: "Moja Firma",
+      remove_media: "Usuń media",
+      generate_with_ai: "Generuj z AI",
+      generating: "Generowanie...",
+      loading: "Ładowanie...",
+      great: "Świetnie!",
+      get_started: "Zacznij Już Dziś",
+      listen: "Odsłuchaj",
+      guide: "Przewodnik",
+      
+      // --- NEW GUIDE PAGES ---
+      strategy: "Strategia",
+      analytics: "Analityka",
+      pricing: "Cennik",
+      support: "Wsparcie",
+      starter_plan: "Plan Startowy",
+
+      // --- INFO SITE CONTENT ---
+      info_hero_title: "Najtańszy Marketing dla Twojej Firmy w Holandii",
+      info_hero_subtitle: "Dotrzyj do tysięcy lokalnych klientów dzięki nowoczesnym reklamom wideo i interaktywnemu profilowi. Dołącz do 'Tik in de buurt' i rozwijaj swój biznes.",
+      info_what_is_it_title: "Czym jest Tik in de buurt?",
+      info_what_is_it_desc: "Tik in de buurt to rewolucyjna platforma marketingowa stworzona specjalnie dla lokalnych przedsiębiorców. Dajemy Ci narzędzia, aby w nowoczesny i przystępny cenowo sposób nawiązać kontakt ze społecznością, zwiększyć swoją widoczność i napędzić sprzedaż.",
+      info_features_title: "Odkryj Nasze Potężne Funkcje",
+      info_features_subtitle: "Każde narzędzie zostało zaprojektowane, aby pomóc Ci osiągnąć Twoje cele marketingowe.",
+      info_discover_feature_title: "Dynamiczne Reklamy Wideo",
+      info_discover_feature_desc: "Przyciągnij uwagę krótkimi, angażującymi filmami w pionowym kanale, tak jak w popularnych mediach społecznościowych.",
+      info_businesses_feature_title: "Interaktywne Profile Firmowe",
+      info_businesses_feature_desc: "Stwórz kompleksowy profil, który działa jak Twoja cyfrowa wizytówka, z galerią, usługami i recenzjami.",
+      info_deals_feature_title: "Strona z Ekskluzywnymi Okazjami",
+      info_deals_feature_desc: "Promuj specjalne oferty, aby przyciągnąć nowych klientów i zwiększyć sprzedaż.",
+      info_livestream_feature_title: "Sprzedaż na Żywo",
+      info_livestream_feature_desc: "Sprzedawaj swoje produkty w czasie rzeczywistym i komunikuj się bezpośrednio z klientami.",
+      info_wall_feature_title: "Twoja Własna Tablica",
+      info_wall_feature_desc: "Dziel się szybkimi aktualizacjami, nowościami i zdjęciami bezpośrednio ze swoimi obserwatorami na stronie profilowej.",
+      info_jobs_feature_title: "Znajdź Fachowca",
+      info_jobs_feature_desc: "Jesteś freelancerem lub fachowcem? Stwórz profesjonalny profil i daj się znaleźć lokalnym klientom.",
+      info_real_estate_feature_title: "Witryna Nieruchomości",
+      info_real_estate_feature_desc: "Specjalna sekcja dla agentów nieruchomości do prezentowania ofert sprzedaży lub wynajmu z pełnymi szczegółami.",
+      
+      // --- TUTORIAL PAGES ---
+
+      // Discover Tutorial
+      info_discover_tutorial_title: "Samouczek: Dynamiczne Reklamy Wideo",
+      info_discover_tutorial_intro: "Wideo to najpotężniejsze narzędzie w nowoczesnym marketingu. Nasz kanał 'Odkrywaj' został zaprojektowany, aby Twoja firma znalazła się w centrum uwagi. Dowiedz się, jak tworzyć reklamy, które przyciągają wzrok i konwertują klientów. To najbardziej bezpośredni i opłacalny sposób na wyróżnienie się lokalnie.",
+      info_discover_step1_title: "Krok 1: Stwórz Angażujące Wideo",
+      info_discover_step1_desc: "Pokaż swoje produkty, usługi lub atmosferę Twojego lokalu. Nie musisz być profesjonalistą! Wystarczy smartfon i dobry pomysł. Pionowe wideo (jak na Instagram Reels czy TikTok) działa najlepiej i przyciąga najwięcej uwagi.",
+      info_discover_step2_title: "Krok 2: Dodaj Chwytliwy Tytuł i Opis",
+      info_discover_step2_desc: "Użyj kreatora 'Dodaj Ogłoszenie', aby przesłać swoje wideo. Napisz jasny tytuł, szczegółowy opis podkreślający korzyści dla klienta i dodaj odpowiednie tagi (#), aby użytkownicy mogli Cię łatwiej znaleźć.",
+      info_discover_step3_title: "Krok 3: Opublikuj i Docieraj do Klientów",
+      info_discover_step3_desc: "Po opublikowaniu, Twoja reklama pojawi się w kanale 'Odkrywaj' dla użytkowników w wybranym przez Ciebie mieście. Klienci mogą natychmiast skontaktować się z Tobą przez WhatsApp, telefon lub odwiedzić Twój profil na Instagramie - wszystko jednym dotknięciem.",
+      info_discover_cta: "Stwórz Swoją Pierwszą Reklamę Wideo",
+
+      // Businesses Tutorial
+      info_businesses_tutorial_title: "Samouczek: Optymalizacja Profilu Firmowego",
+      info_businesses_tutorial_intro: "Twój profil to coś więcej niż tylko wpis w katalogu; to Twoja cyfrowa witryna. Kompletny i profesjonalny profil buduje zaufanie i zachęca klientów do kontaktu. To fundament Twojej lokalnej obecności online.",
+      info_businesses_step1_title: "Krok 1: Uzupełnij Wszystkie Informacje",
+      info_businesses_step1_desc: "Przejdź do 'Ustawień' i wypełnij wszystkie pola: dane kontaktowe, godziny otwarcia, usługi oraz unikalne szczegóły, takie jak języki, którymi się posługujesz, czy inicjatywy na rzecz zrównoważonego rozwoju. Im więcej informacji, tym lepiej.",
+      info_businesses_step2_title: "Krok 2: Zbuduj Wizualną Galerię",
+      info_businesses_step2_desc: "Jeden obraz wart jest tysiąca słów. Prześlij wysokiej jakości zdjęcia swoich produktów, lokalu, zespołu lub zrealizowanych projektów. To daje potencjalnym klientom konkretny obraz tego, co oferujesz.",
+      info_businesses_step3_title: "Krok 3: Zbieraj Recenzje",
+      info_businesses_step3_desc: "Pozytywne recenzje są kluczowe. Zachęcaj zadowolonych klientów do pozostawienia opinii. Możesz także wymieniać się recenzjami z innymi firmami na platformie, aby wzmocnić swoją wiarygodność.",
+      info_businesses_cta: "Zoptymalizuj Swój Profil Teraz",
+      info_businesses_advanced_title: "Zostań Lokalną Gwiazdą: Porady dla Zaawansowanych",
+      info_businesses_advanced_story_title: "Wskazówka 1: Opowiedz Swoją Historię",
+      info_businesses_advanced_story_desc: "Użyj pola opisu nie tylko do wymienienia usług, ale do opowiedzenia historii swojej firmy. Dlaczego zacząłeś? Jaka jest Twoja pasja? Osobista historia tworzy więź i wyróżnia Cię na tle konkurencji.",
+      info_businesses_advanced_gallery_title: "Wskazówka 2: Strategiczna Galeria",
+      info_businesses_advanced_gallery_desc: "Przemyśl kolejność swoich zdjęć. Zacznij od swojej najbardziej imponującej pracy lub zdjęcia przytulnego wnętrza. Pokaż zdjęcia 'przed i po', jeśli to możliwe. Niech Twoja galeria będzie wizualną podróżą dla klienta.",
+      info_businesses_advanced_reviews_title: "Wskazówka 3: Aktywnie Zarządzaj Opiniami",
+      info_businesses_advanced_reviews_desc: "Odpowiadaj na każdą recenzję, zarówno pozytywną, jak i negatywną. Podziękowanie za dobrą opinię pokazuje wdzięczność. Profesjonalna odpowiedź na krytykę pokazuje, że traktujesz obsługę klienta poważnie i buduje zaufanie.",
+
+      // Deals Tutorial
+      info_deals_tutorial_title: "Samouczek: Twórz Nieodparte Okazje",
+      info_deals_tutorial_intro: "Okazje to doskonały sposób na natychmiastowe przyciągnięcie uwagi, zdobycie nowych klientów i zwiększenie sprzedaży. Dzięki naszej funkcji 'Okazje' stworzysz poczucie pilności i dasz klientom dodatkowy powód, by wybrali właśnie Ciebie. To szybka i skuteczna strategia marketingowa.",
+      info_deals_step1_title: "Krok 1: Wymyśl Atrakcyjną Ofertę",
+      info_deals_step1_desc: "Zastanów się, co skusiłoby Twoich klientów. Może to być zniżka procentowa (np. 20% na wszystko), akcja '2 w cenie 1' lub darmowy produkt przy zakupie. Mocna, klarowna oferta działa najlepiej.",
+      info_deals_step2_title: "Krok 2: Opublikuj Ofertę jako Reklamę",
+      info_deals_step2_desc: "Przejdź do 'Dodaj Ogłoszenie' i stwórz standardową reklamę. W formularzu dodaj procent zniżki. To sprawi, że Twoja oferta automatycznie pojawi się na specjalnej stronie 'Okazje', zapewniając maksymalną widoczność.",
+      info_deals_step3_title: "Krok 3: Promuj i Generuj Natychmiastowy Zysk",
+      info_deals_step3_desc: "Twoja oferta jest już aktywna! Klienci w Twoim mieście mogą ją zobaczyć i od razu skorzystać. Udostępnij ją również na swojej Tablicy i zewnętrznych mediach społecznościowych, aby dotrzeć do jeszcze większej liczby osób i dać sprzedaży solidny impuls.",
+      info_deals_cta: "Uruchom Okazję Już Dziś",
+
+      // Live Stream Tutorial
+      info_livestream_tutorial_title: "Samouczek: Sprzedawaj z Live Stream",
+      info_livestream_tutorial_intro: "Wejdź w przyszłość lokalnej sprzedaży. Dzięki transmisjom na żywo możesz demonstrować produkty w czasie rzeczywistym, odpowiadać na pytania i budować osobistą więź z klientami. To jak posiadanie własnego kanału sprzedażowego, ale znacznie taniej i bardziej osobiście.",
+      info_livestream_step1_title: "Krok 1: Przygotuj Swoją Transmisję",
+      info_livestream_step1_desc: "Dobre przygotowanie to połowa sukcesu. Zadbaj o dobre oświetlenie, stabilne połączenie internetowe i przygotuj produkty, które chcesz pokazać. Ogłoś swoją transmisję z wyprzedzeniem na Tablicy, aby zbudować publiczność.",
+      info_livestream_step2_title: "Krok 2: Rozpocznij Transmisję i Komunikuj się",
+      info_livestream_step2_desc: "Kliknij przycisk 'Start Streaming' i jesteś na żywo! Przywitaj widzów, pokaż swoje produkty i odpowiadaj na pytania z czatu. Bądź autentyczny i pokaż osobowość swojej marki. To buduje zaufanie i lojalność.",
+      info_livestream_step3_title: "Krok 3: Przypinaj Produkty i Sprzedawaj Bezpośrednio",
+      info_livestream_step3_desc: "Podczas transmisji możesz 'przypinać' konkretne produkty. Spowoduje to wyświetlenie produktu w widocznym miejscu, ułatwiając widzom jego rozpoznanie i natychmiastowe wyrażenie zainteresowania. To najbardziej interaktywny sposób sprzedaży.",
+      info_livestream_cta: "Zaplanuj Swój Pierwszy Live Stream",
+      
+      // Wall Tutorial
+      info_wall_tutorial_title: "Samouczek: Twoja Cyfrowa Tablica",
+      info_wall_tutorial_intro: "Twoja 'Tablica' (Wall) to Twój własny mini-blog, bezpośrednia linia komunikacji z Twoimi obserwatorami. Używaj jej do szybkiego dzielenia się nowościami, aktualizacjami i kulisami działalności. To idealne narzędzie do utrzymywania zaangażowania społeczności, całkowicie za darmo.",
+      info_wall_step1_title: "Krok 1: Dziel się Szybkimi Aktualizacjami Tekstowymi",
+      info_wall_step1_desc: "Masz nowy produkt? Zmienione godziny otwarcia? Podziel się tym natychmiast. Krótki, informacyjny post informuje Twoich klientów na bieżąco i sprawia, że wracają na Twój profil po najnowsze wieści.",
+      info_wall_step2_title: "Krok 2: Wzbogać Treść Zdjęciami",
+      info_wall_step2_desc: "Zdjęcie jest warte tysiąca słów. Prześlij zdjęcie nowego dania, zadowolonego klienta (za jego zgodą) lub swojego zespołu w akcji. Treści wizualne znacznie zwiększają zaangażowanie.",
+      info_wall_step3_title: "Krok 3: Ogłaszaj Ważne Wydarzenia",
+      info_wall_step3_desc: "Używaj swojej Tablicy strategicznie. Ogłoś nadchodzącą okazję, transmisję na żywo lub specjalne wydarzenie. To buduje oczekiwanie i sprawia, że Twoi obserwatorzy niczego nie przegapią, co prowadzi do większej interakcji i sprzedaży.",
+      info_wall_cta: "Opublikuj Swój Pierwszy Post",
+
+      // Jobs (Vakmensen) Tutorial
+      info_jobs_tutorial_title: "Samouczek: Profil dla Fachowców",
+      info_jobs_tutorial_intro: "Jesteś freelancerem lub fachowcem? Sekcja 'Fachowcy' to Twoje cyfrowe portfolio, dzięki któremu znajdą Cię lokalni klienci szukający Twoich usług. To najbardziej ukierunkowany i opłacalny sposób na lokalną reklamę i poszerzenie bazy klientów.",
+      info_jobs_step1_title: "Krok 1: Stwórz Profesjonalny Profil",
+      info_jobs_step1_desc: "Twój profil to Twoja wizytówka. Uzupełnij swoją specjalizację, oferowane usługi i dane kontaktowe. Wyraźne zdjęcie profilowe oraz krótki, mocny wstęp robią różnicę.",
+      info_jobs_step2_title: "Krok 2: Pokaż Swoje Umiejętności w Portfolio i CV",
+      info_jobs_step2_desc: "Pokaż, na co Cię stać. Prześlij zdjęcia swoich najlepszych projektów do portfolio. Użyj wbudowanego kreatora CV, aby szczegółowo opisać swoje doświadczenie, umiejętności i certyfikaty. To natychmiast buduje zaufanie u potencjalnych klientów.",
+      info_jobs_step3_title: "Krok 3: Daj się Znaleźć i Zbieraj Opinie",
+      info_jobs_step3_desc: "Twój profil jest teraz widoczny dla wszystkich w Twoim mieście, którzy szukają fachowca. Po każdym udanym zleceniu proś o recenzję. Dobre opinie to najlepsza reklama i wzmocnią Twoją pozycję w wynikach wyszukiwania.",
+      info_jobs_cta: "Stwórz Swój Profil Fachowca",
+
+      // Real Estate Tutorial
+      info_real_estate_tutorial_title: "Samouczek: Reklamuj Swoje Nieruchomości",
+      info_real_estate_tutorial_intro: "Specjalnie dla agentów i właścicieli nieruchomości. Nasza sekcja 'Nieruchomości' oferuje profesjonalną witrynę do prezentowania domów na sprzedaż lub wynajem lokalnej publiczności. Skorzystaj z ukierunkowanej platformy za ułamek kosztów tradycyjnych portali.",
+      info_real_estate_step1_title: "Krok 1: Wybierz Typ Reklamy 'Nieruchomość'",
+      info_real_estate_step1_desc: "Rozpocznij przez 'Dodaj Ogłoszenie' i wybierz opcję 'Nieruchomość'. Otworzy to specjalistyczny formularz, zaprojektowany do wprowadzenia wszystkich istotnych szczegółów nieruchomości, od sprzedaży po wynajem.",
+      info_real_estate_step2_title: "Krok 2: Wprowadź Szczegółowe Dane",
+      info_real_estate_step2_desc: "Wypełnij wszystkie kluczowe informacje: cenę, powierzchnię (m²), liczbę sypialni i łazienek, etykietę energetyczną oraz pełny, przekonujący opis. Im pełniejsze informacje, tym wyższa jakość zapytań.",
+      info_real_estate_step3_title: "Krok 3: Prześlij Profesjonalne Zdjęcia",
+      info_real_estate_step3_desc: "Wysokiej jakości zdjęcia są kluczowe na rynku nieruchomości. Prześlij jasne, atrakcyjne fotografie każdego pomieszczenia i zewnętrznej części budynku, aby przekonać potencjalnych kupujących lub najemców i wygenerować więcej zapytań.",
+      info_real_estate_cta: "Wystaw Swoją Pierwszą Nieruchomość",
+      
+      // Module 1: Strategy
+      strategy_title: "Strategia Zwycięzcy",
+      strategy_intro: "Dowiedz się, dlaczego Tik in de buurt to nie tylko aplikacja, ale Twój strategiczny partner we wzroście lokalnym. Zrozum podstawy nowoczesnego marketingu i jak nasza platforma daje Ci narzędzia do wygrywania.",
+      strategy_why_local_title: "Siła Lokalności",
+      strategy_why_local_desc: "W świecie globalnych marek klienci szukają autentyczności i połączenia we własnej okolicy. Marketing lokalny to nie trend, to powrót do korzeni. Koncentrując się na swoim mieście, budujesz lojalną bazę klientów, która będzie wspierać i promować Twój biznes. Twoi sąsiedzi to Twoi najlepsi klienci.",
+      strategy_why_video_title: "Dlaczego Wideo Dominuje",
+      strategy_why_video_desc: "Wideo to język internetu. Jest angażujące, łatwe do przyswojenia i niezwykle skuteczne w przekazywaniu emocji i informacji. Krótki film może powiedzieć więcej niż tysiąc zdjęć. Przyciąga i utrzymuje uwagę, co prowadzi do wyższej konwersji i rozpoznawalności marki.",
+      strategy_our_solution_title: "Nasze Rozwiązanie: Lokalnie + Wideo",
+      strategy_our_solution_desc: "Tik in de buurt łączy to, co najlepsze z obu światów. Dajemy Ci platformę do udostępniania angażujących filmów, skierowanych specjalnie do ludzi w Twoim mieście. To najbardziej bezpośredni, przystępny cenowo i skuteczny sposób, aby się wyróżnić i pozostawić trwałe wrażenie.",
+
+      // Module 3: Analytics
+      analytics_title: "Mierz i Rozwijaj",
+      analytics_intro: "Marketing bez danych jest jak jazda z zamkniętymi oczami. Nasz pulpit 'Analityka' daje Ci wgląd, którego potrzebujesz, aby udoskonalić swoją strategię i zmaksymalizować sukces. Odkryj, co działa, i podejmuj decyzje oparte na danych.",
+      analytics_dashboard_title: "Twój Osobisty Pulpit",
+      analytics_dashboard_desc: "Każda firma na naszej platformie otrzymuje dostęp do prostego, ale potężnego pulpitu analitycznego. Wizualizujemy Twoje wyniki w czytelnych wykresach, dzięki czemu możesz zobaczyć swój wzrost na pierwszy rzut oka. Bez skomplikowanych arkuszy, tylko jasne wnioski.",
+      analytics_metrics_title: "Kluczowe Wskaźniki",
+      analytics_metrics_desc: "Śledzimy dla Ciebie najważniejsze metryki: Wyświetlenia profilu (ile osób ogląda Twój profil), Kliknięcia w reklamy (jakie zaangażowanie generują Twoje reklamy) i Nowe Polubienia (Twoja rosnąca grupa fanów). Te liczby mówią Ci dokładnie, jak skuteczny jest Twój marketing.",
+      analytics_optimize_title: "Optymalizuj dla Sukcesu",
+      analytics_optimize_desc: "Wykorzystaj dane do nauki. Widzisz skok po opublikowaniu konkretnego wideo? Stwórz ich więcej! Czy konkretna oferta działa dobrze? Powtórz strategię! Twój pulpit to Twoja mapa drogowa do ciągłego doskonalenia i większej rentowności.",
+
+      // Module 5: Pricing
+      pricing_title: "Przejrzyste i Przystępne Plany",
+      pricing_intro: "Wierzymy, że skuteczny marketing powinien być dostępny dla każdej lokalnej firmy, niezależnie od budżetu. Wybierz plan, który najlepiej pasuje do Twoich ambicji i zacznij rosnąć już dziś.",
+      plan_monthly_title: "Miesięczny",
+      plan_yearly_title: "Roczny",
+      plan_two_year_title: "Dwuletni",
+      month: "miesiąc",
+      year: "rok",
+      "2_years": "2 lata",
+      plan_yearly_promo_subtitle: "Zaoszczędź 25%!",
+      feature_unlimited_ads: "Nielimitowane ogłoszenia",
+      feature_video_support: "Wsparcie dla reklam wideo",
+      feature_top_placement: "Wyższa pozycja w wynikach",
+      feature_verified_badge: "Zweryfikowana odznaka 'Pro'",
+      feature_premium_support: "Wsparcie klienta premium",
+      most_popular: "Najpopularniejszy",
+      subscribe: "Subskrybuj",
+
+      // Module 9: Support (FAQ)
+      faq_title: "Często Zadawane Pytania (FAQ)",
+      faq_intro: "Znajdź tutaj odpowiedzi na najczęstsze pytania. Jeśli nie możesz znaleźć odpowiedzi, skontaktuj się z nami za pomocą formularza.",
+      faq_category_account_billing: "Konto i Płatności",
+      faq_account_q1: "Jak zmienić hasło?",
+      faq_account_a1: "Możesz zmienić swoje hasło w 'Ustawieniach' na stronie swojego konta.",
+      // ... more FAQs ...
+
+      // Module 10: Starter Plan
+      starter_plan_title: "Twój Plan na Pierwsze 30 Dni",
+      starter_plan_intro: "Gratulacje z powodu nowego profilu! Postępuj zgodnie z tym prostym, krokowym planem, aby świetnie zacząć i w pełni wykorzystać naszą platformę. Odhaczaj zadania i obserwuj, jak rośnie Twoja lokalna widoczność!",
+      starter_plan_week1_title: "Tydzień 1: Budowa Fundamentów",
+      starter_plan_week1_task1: "Wypełnij w pełni swój profil firmowy (kontakt, godziny otwarcia).",
+      starter_plan_week1_task2: "Prześlij profesjonalne logo i atrakcyjne zdjęcie w tle.",
+      starter_plan_week1_task3: "Dodaj co najmniej 5 wysokiej jakości zdjęć do swojej galerii.",
+      starter_plan_week1_task4: "Opublikuj swój pierwszy post na Tablicy, aby się przedstawić.",
+      starter_plan_week2_title: "Tydzień 2: Pierwsza Kampania",
+      starter_plan_week2_task1: "Stwórz i opublikuj swoją pierwszą reklamę wideo.",
+      starter_plan_week2_task2: "Stwórz 'Ofertę Powitalną', aby przyciągnąć nowych klientów.",
+      starter_plan_week2_task3: "Poproś 2-3 zadowolonych klientów o pozostawienie recenzji.",
+      starter_plan_week3_title: "Tydzień 3: Zaangażowanie",
+      starter_plan_week3_task1: "Opublikuj 2-3 nowe aktualizacje na swojej Tablicy (np. zza kulis).",
+      starter_plan_week3_task2: "Odpowiadaj na wszystkie nowe recenzje i komentarze.",
+      starter_plan_week3_task3: "Eksperymentuj z inną reklamą wideo (np. demonstracją produktu).",
+      starter_plan_week4_title: "Tydzień 4: Analiza i Wzrost",
+      starter_plan_week4_task1: "Sprawdź swój pulpit 'Analityka'. Która reklama wypadła najlepiej?",
+      starter_plan_week4_task2: "Zaplanuj swoją pierwszą transmisję na żywo na nadchodzący tydzień.",
+      starter_plan_week4_task3: "Wymień się recenzją z inną lokalną firmą na platformie.",
+      starter_plan_cta: "Jestem gotów na rozwój!",
+
+      // END INFO SITE CONTENT ---
+
+      // Header
+      local_ads_in_your_city: "Lokalne ogłoszenia w Twoim mieście",
+      logout: "Wyloguj się",
+
+      // Home Page
+      home_hero_title: "Witaj w Tik in de buurt",
+      home_hero_subtitle: "Twój przewodnik po najlepszych lokalnych firmach i ofertach w Twoim mieście.",
+      home_cta_discover: "Odkrywaj ogłoszenia",
+      home_cta_businesses: "Znajdź firmy",
+
+      // Discover Page (Video Feed)
+      select_city: "Wybierz miasto",
+      all_cities: "Wszystkie miasta",
+      whatsapp: "WhatsApp",
+      call: "Zadzwoń",
+      instagram: "Instagram",
+      discover_filters_title: "Filtry",
+      comments: "Komentarze",
+      add_a_comment: "Dodaj komentarz...",
+      post: "Opublikuj",
+      no_comments_yet: "Brak komentarzy.",
+      share: "Udostępnij",
+      media_type: "Typ mediów",
+      all: "Wszystkie",
+      video_only: "Tylko wideo",
+      
+      // Freelancer Data
+      freelancer_name_1: "Jan Kowalski",
+      freelancer_about_1: "Doświadczony malarz z 10-letnim stażem. Specjalizuję się w malowaniu wnętrz i elewacji budynków. Dbam o najwyższą jakość wykonania i zadowolenie klientów.",
+      job_category_painting: "Malarz",
+      
+      // Profile tabs
+      about_services: "O mnie i Usługi",
+      portfolio: "Portfolio",
+      reviews: "Opinie",
+      about_us: "O mnie",
+      our_services: "Nasze usługi",
+      
+      // Audio Player
+      audio_narration: "Narracja audio",
+    }
+  }
+};
+
+i18n
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    resources: translations,
+    fallbackLng: 'nl',
+    interpolation: {
+      escapeValue: false, // react already safes from xss
+    },
+  });
+
+export default i18n;
